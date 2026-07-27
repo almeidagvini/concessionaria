@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Cliente</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+    <h1>Cadastro de Clientes</h1>
+
+    <form method="POST">
+
+        <label>Nome:</label><br>
+        <input type="text" name="nome" required>
+
+        <br><br>
+
+        <label>CPF:</label><br>
+        <input type="text" name="cpf" required>
+
+        <br><br>
+
+        <label>Endereço:</label><br>
+        <input type="text" name="endereco" required>
+
+        <br><br>
+
+        <label>Telefone</label><br>
+        <input type="text" name="telefone" required>
+
+        <br><br>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+    <br>
+
+    <a href="{{url_for('index')}}">
+        <button>Voltar</button>
+    </a>
+
+</body>
+
+</html>

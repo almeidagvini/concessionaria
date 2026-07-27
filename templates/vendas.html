@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+    <h1>Histórico de Vendas</h1>
+
+    <a href="{{url_for('cadastrar_venda')}}">
+        <button>Nova Venda</button>
+    </a>
+
+    <br><br>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Carro</th>
+            <th>Pagamento</th>
+            <th>Data</th>
+        </tr>
+
+        {% for venda in vendas %}
+
+        <tr>
+            <td>{{ venda.id }}</td>
+
+            <td>{{ venda.cliente.nome }}</td>
+
+            <td>
+                {{ venda.carro.marca }}
+                {{ venda.carro.modelo }}
+            </td>
+
+            <td>{{ venda.pagamento }}</td>
+
+            <td>{{ venda.data.strftime("%d/%m/%Y %H:%M") }}</td>
+
+    </tr>
+
+    {% endfor %}
+    </table>
+    <br>
+
+    <a href="{{url_for('index')}}">
+        <button>Voltar ao Menu</button>
+    </a>
+    
+</body>
+
+</html>

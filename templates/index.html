@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concessionaria</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    
+    <div class="container">    
+    
+    
+        <h1>Sistema da Concessionaria</h1>
+
+        <p>Escolha uma opção:</p>
+
+        <a href="{{url_for('clientes')}}">
+            <button>Clientes</button>
+        </a>
+
+        <br><br>
+
+        <a href="{{url_for('carros')}}">
+            <button>Carros</button>
+        </a>
+
+        <br><br>
+
+        <a href="{{url_for('vendas')}}">
+            <button>Vendas</button>
+        </a>
+
+    </div>
+
+</body>
+<html>

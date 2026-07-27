@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Venda</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+    <h1>Registrar Venda</h1>
+
+    <form method="POST">
+
+        <label>Cliente:</label>
+        <br>
+
+        <select name="cliente" required>
+            {%for cliente in clientes %}
+
+            <option value="{{ cliente.id}}">
+                {{ cliente.nome }}
+            </option>
+
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Carro:</label>
+        <br>
+
+        <select name="carro" required>
+            {%for carro in carros %}
+
+            <option value="{{ carros.id}}">
+                {{ carro.marca }} {{ carro.modelo }}
+            </option>
+
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Forma de pagamento:</label>
+        <br>
+
+        <select name="pagamento">
+
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Boleto">Boleto</option>
+
+        </select>
+        <br><br>
+
+        <button type="submit">
+            Finalizar Venda
+        </button>
+
+    </form>
+    <br>
+
+    <a href="{{url_for('vendas')}}">
+        <button>Ver Vendas</button>
+    </a>
+    
+    <a href="{{url_for('index')}}">
+        <button>Menu Principal</button>
+    </a>
+
+</body>
+
+</html>

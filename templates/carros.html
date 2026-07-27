@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carros</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+
+    <h1>Carros Cadastrados</h1>
+
+    <a href="{{url_for('cadastrar_carro')}}">
+        <button>Novo Carro</button>
+    </a>
+
+    <br><br>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>Cor</th>
+            <th>Preço (R$)</th>
+            <th>Status</th>
+        </tr>
+
+        {% for carro in carros %}
+
+        <tr>
+            <td>{{ carro.id }}</td>
+            <td>{{ carro.marca }}</td>
+            <td>{{ carro.modelo }}</td>
+            <td>{{ carro.ano }}</td>
+            <td>{{ carro.cor }}</td>
+            <td> R$ {{ "{:,.2f}".format(carro.preco).replace(",", "X").replace(".", ",") }}</td>
+        <td>
+        {% if carro.vendido %}
+            Vendido 
+        {% else %}
+            Disponivel 
+        {% endif %}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+    </table>
+    <br>
+
+    <a href="{{url_for('index')}}">
+        <button>Voltar ao Menu</button>
+    </a>
+    
+</body>
+
+</html>
