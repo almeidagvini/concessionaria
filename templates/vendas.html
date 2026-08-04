@@ -1,58 +1,101 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vendas</title>
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
-<body>
+{% block titulo %}
+Vendas
+{% endblock %}
 
-    <h1>Histórico de Vendas</h1>
+{% block conteudo %}
 
-    <a href="{{url_for('cadastrar_venda')}}">
-        <button>Nova Venda</button>
-    </a>
+<div class="container-fluid">
 
-    <br><br>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <table border="1">
+        <h2>
+            <i class="bi bi-cash-stack"></i>
+            Vendas
+        </h2>
 
-        <tr>
-            <th>ID</th>
-            <th>Cliente</th>
-            <th>Carro</th>
-            <th>Pagamento</th>
-            <th>Data</th>
-        </tr>
+        <a href="{{ url_for('cadastrar_venda') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Nova Venda
+        </a>
 
-        {% for venda in vendas %}
+    </div>
 
-        <tr>
-            <td>{{ venda.id }}</td>
+    <div class="card p-3">
 
-            <td>{{ venda.cliente.nome }}</td>
+        <div class="table-responsive">
 
-            <td>
-                {{ venda.carro.marca }}
-                {{ venda.carro.modelo }}
-            </td>
+            <table class="table table-hover align-middle">
 
-            <td>{{ venda.pagamento }}</td>
+                <thead class="table-dark">
 
-            <td>{{ venda.data.strftime("%d/%m/%Y %H:%M") }}</td>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Carro</th>
+                        <th>Pagamento</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
 
-    </tr>
+                </thead>
 
-    {% endfor %}
-    </table>
-    <br>
+                <tbody>
 
-    <a href="{{url_for('index')}}">
-        <button>Voltar ao Menu</button>
-    </a>
-    
-</body>
+                    {% for venda in vendas %}
 
-</html>
+                    <tr>
+
+                        <td>{{ venda.id }}</td>
+
+                        <td>{{ venda.cliente.nome }}</td>
+
+                        <td>
+                            {{ venda.carro.marca }}
+                            {{ venda.carro.modelo }}
+                        </td>
+
+                        <td>{{ venda.pagamento }}</td>
+
+                        <td>
+                            {{ venda.data.strftime('%d/%m/%Y') }}
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for('excluir_venda', id=venda.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Deseja excluir esta venda?')">
+
+                                <i class="bi bi-trash-fill"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6" class="text-center">
+                            Nenhuma venda cadastrada.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

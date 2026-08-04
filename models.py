@@ -27,8 +27,7 @@ class Carro(db.Model):
     modelo=db.Column(db.String(100), nullable=False)
     ano=db.Column(db.Integer, nullable=False)
     cor=db.Column(db.String(30), nullable=False)
-    preco=db.Column(db.Float, nullable=False)
-
+    preco = db.Column(db.Numeric(10, 2), nullable=False)
     #False= disponivel
     #True= vendido 
     vendido=db.Column(db.Boolean, default=False)
@@ -66,6 +65,6 @@ class Venda(db.Model):
     carro=db.relationship('Carro')
 
     def __repr__(self):
-        return f'<Venda{self.id}>'
+        return f'<Venda {self.id}>'
 
     

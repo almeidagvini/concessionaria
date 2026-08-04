@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Editar Cliente
+{% endblock %}
+
+{% block conteudo %}
+
+<h2 class="mb-4">Editar Cliente</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Nome</label>
+        <input type="text" class="form-control" name="nome" value="{{ cliente.nome }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>CPF</label>
+        <input type="text" class="form-control" name="cpf" value="{{ cliente.cpf }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Endereço</label>
+        <input type="text" class="form-control" name="endereco" value="{{ cliente.endereco }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Telefone</label>
+        <input type="text" class="form-control" name="telefone" value="{{ cliente.telefone }}" required>
+    </div>
+
+    <button class="btn btn-success">
+        Salvar Alterações
+    </button>
+
+    <a href="{{ url_for('clientes') }}" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Relatórios
+{% endblock %}
+
+{% block conteudo %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        <i class="bi bi-bar-chart-fill"></i>
+        Relatórios
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow p-4">
+
+                <h4>📅 Relatório Diário</h4>
+
+                <hr>
+
+                <p><strong>Quantidade de vendas:</strong> {{ quantidade_dia }}</p>
+
+                <p><strong>Total arrecadado:</strong> {{ total_dia | real }}</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow p-4">
+
+                <h4>📆 Relatório Mensal</h4>
+
+                <hr>
+
+                <p><strong>Quantidade de vendas:</strong> {{ quantidade_mes }}</p>
+
+                <p><strong>Total arrecadado:</strong> {{ total_mes | real }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow p-3">
+
+        <h4>Vendas do dia</h4>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Cliente</th>
+
+                    <th>Carro</th>
+
+                    <th>Pagamento</th>
+
+                    <th>Valor</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for venda in vendas_dia %}
+
+                <tr>
+
+                    <td>{{ venda.cliente.nome }}</td>
+
+                    <td>{{ venda.carro.modelo }}</td>
+
+                    <td>{{ venda.pagamento }}</td>
+
+                    <td>{{ venda.carro.preco | real }}</td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+
+                        Nenhuma venda hoje.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow p-3">
+
+        <h4>Vendas do mês</h4>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Cliente</th>
+
+                    <th>Carro</th>
+
+                    <th>Pagamento</th>
+
+                    <th>Valor</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for venda in vendas_mes %}
+
+                <tr>
+
+                    <td>{{ venda.cliente.nome }}</td>
+
+                    <td>{{ venda.carro.modelo }}</td>
+
+                    <td>{{ venda.pagamento }}</td>
+
+                    <td>{{ venda.carro.preco | real }}</td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+
+                        Nenhuma venda neste mês.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block titulo %}Concessionária{%endblock titulo %}</title>
+
+    <!-- Bootstrap -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+     <!-- Bootstrap Icons-->
+      <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+     <!-- CSS -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="d-flex">
+
+    <!-- MENU LATERAL -->
+    <nav class="sidebar">
+
+        <h3 class="logo">
+             Concessionária
+        </h3>
+
+        <a href="{{ url_for('index') }}">
+            <i class="bi bi-speedometer2"></i>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('clientes') }}">
+            <i class="bi bi-people-fill"></i>
+            Clientes
+        </a>
+
+        <a href="{{ url_for('carros') }}">
+            <i class="bi bi-car-front-fill"></i>
+            Carros
+        </a>
+
+        <a href="{{ url_for('vendas') }}">
+            <i class="bi bi-cash-stack"></i>
+            Vendas
+        </a>
+
+        <a href="{{ url_for('relatorios') }}">
+             <i class="bi bi-bar-chart-fill"></i>
+            Relatórios
+        </a>
+   
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+
+        {% block conteudo %}
+        {% endblock %}
+
+    </main>
+    
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

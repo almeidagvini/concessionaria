@@ -1,38 +1,158 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Concessionaria</title>
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
-<body>
-    
-    <div class="container">    
-    
-    
-        <h1>Sistema da Concessionaria</h1>
+{% block titulo %}
+Dashboard
+{% endblock %}
 
-        <p>Escolha uma opção:</p>
+{% block conteudo %}
 
-        <a href="{{url_for('clientes')}}">
-            <button>Clientes</button>
-        </a>
+<div class="container-fluid">
 
-        <br><br>
+    <h2 class="mb-4">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </h2>
 
-        <a href="{{url_for('carros')}}">
-            <button>Carros</button>
-        </a>
+    <div class="row">
 
-        <br><br>
+        <div class="col-md-3 mb-4">
 
-        <a href="{{url_for('vendas')}}">
-            <button>Vendas</button>
-        </a>
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-people-fill display-4 text-primary"></i>
+
+                    <h3 class="mt-3">
+                        {{ total_clientes }}
+                    </h3>
+
+                    <p>Clientes</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-car-front-fill display-4 text-success"></i>
+
+                    <h3 class="mt-3">
+                        {{ total_carros }}
+                    </h3>
+
+                    <p>Carros</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-cash-stack display-4 text-warning"></i>
+
+                    <h3 class="mt-3">
+                        {{ total_vendas }}
+                    </h3>
+
+                    <p>Vendas</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-check-circle-fill display-4 text-info"></i>
+
+                    <h3 class="mt-3">
+                        {{ carros_disponiveis }}
+                    </h3>
+
+                    <p>Disponíveis</p>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
-</body>
-<html>
+    <div class="card shadow">
+
+        <div class="card-header">
+
+            <h5>
+                Últimas vendas
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Cliente</th>
+
+                        <th>Carro</th>
+
+                        <th>Pagamento</th>
+
+                        <th>Data</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for venda in ultimas_vendas %}
+
+                    <tr>
+
+                        <td>{{ venda.cliente.nome }}</td>
+
+                        <td>{{ venda.carro.modelo }}</td>
+
+                        <td>{{ venda.pagamento }}</td>
+
+                        <td>{{ venda.data.strftime('%d/%m/%Y') }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

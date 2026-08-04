@@ -1,74 +1,128 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Venda</title>
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
-<body>
+{% block titulo %}
+Cadastrar Venda
+{% endblock %}
 
-    <h1>Registrar Venda</h1>
+{% block conteudo %}
 
-    <form method="POST">
+<div class="container">
 
-        <label>Cliente:</label>
-        <br>
+    <div class="card shadow p-4">
 
-        <select name="cliente" required>
-            {%for cliente in clientes %}
+        <h2 class="mb-4">
+            <i class="bi bi-cash-stack"></i>
+            Nova Venda
+        </h2>
 
-            <option value="{{ cliente.id}}">
-                {{ cliente.nome }}
-            </option>
+        <form method="POST">
 
-            {% endfor %}
-        </select>
-        <br><br>
+            <div class="mb-3">
 
-        <label>Carro:</label>
-        <br>
+                <label class="form-label">
+                    Cliente
+                </label>
 
-        <select name="carro" required>
-            {%for carro in carros %}
+                <select
+                    name="cliente"
+                    class="form-select"
+                    required>
 
-            <option value="{{ carros.id}}">
-                {{ carro.marca }} {{ carro.modelo }}
-            </option>
+                    {% for cliente in clientes %}
 
-            {% endfor %}
-        </select>
-        <br><br>
+                    <option value="{{ cliente.id }}">
+                        {{ cliente.nome }}
+                    </option>
 
-        <label>Forma de pagamento:</label>
-        <br>
+                    {% endfor %}
 
-        <select name="pagamento">
+                </select>
 
-            <option value="Pix">Pix</option>
-            <option value="Dinheiro">Dinheiro</option>
-            <option value="Cartão de Crédito">Cartão de Crédito</option>
-            <option value="Boleto">Boleto</option>
+            </div>
 
-        </select>
-        <br><br>
+            <div class="mb-3">
 
-        <button type="submit">
-            Finalizar Venda
-        </button>
+                <label class="form-label">
+                    Carro
+                </label>
 
-    </form>
-    <br>
+                <select
+                    name="carro"
+                    class="form-select"
+                    required>
 
-    <a href="{{url_for('vendas')}}">
-        <button>Ver Vendas</button>
-    </a>
-    
-    <a href="{{url_for('index')}}">
-        <button>Menu Principal</button>
-    </a>
+                    {% for carro in carros %}
 
-</body>
+                    <option value="{{ carro.id }}">
+                        {{ carro.marca }}
+                        {{ carro.modelo }}
+                        -
+                        R$ {{ "%.2f"|format(carro.preco) }}
+                    </option>
 
-</html>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Forma de Pagamento
+                </label>
+
+                <select
+                    name="pagamento"
+                    class="form-select"
+                    required>
+
+                    <option value="">Selecione...</option>
+
+                    <option value="Pix">
+                        Pix
+                    </option>
+
+                    <option value="Dinheiro">
+                        Dinheiro
+                    </option>
+
+                    <option value="Cartão de Débito">
+                        Cartão de Débito
+                    </option>
+
+                    <option value="Cartão de Crédito">
+                        Cartão de Crédito
+                    </option>
+
+                    <option value="Financiamento">
+                        Financiamento
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                <i class="bi bi-check-circle"></i>
+                Registrar Venda
+
+            </button>
+
+            <a href="{{ url_for('vendas') }}"
+               class="btn btn-secondary">
+
+                Cancelar
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

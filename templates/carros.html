@@ -1,61 +1,287 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carros</title>
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
-<body>
+{% block titulo %}
+Carros
+{% endblock %}
 
-    <h1>Carros Cadastrados</h1>
+{% block conteudo %}
 
-    <a href="{{url_for('cadastrar_carro')}}">
-        <button>Novo Carro</button>
-    </a>
+<div class="container-fluid">
 
-    <br><br>
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <table border="1">
+        <h2>
+            <i class="bi bi-car-front-fill"></i>
+            Carros
+        </h2>
 
-        <tr>
-            <th>ID</th>
-            <th>Marca</th>
-            <th>Modelo</th>
-            <th>Ano</th>
-            <th>Cor</th>
-            <th>Preço (R$)</th>
-            <th>Status</th>
-        </tr>
+        <a href="{{ url_for('cadastrar_carro') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Novo Carro
+        </a>
 
-        {% for carro in carros %}
+    </div>
 
-        <tr>
-            <td>{{ carro.id }}</td>
-            <td>{{ carro.marca }}</td>
-            <td>{{ carro.modelo }}</td>
-            <td>{{ carro.ano }}</td>
-            <td>{{ carro.cor }}</td>
-            <td> R$ {{ "{:,.2f}".format(carro.preco).replace(",", "X").replace(".", ",") }}</td>
-        <td>
-        {% if carro.vendido %}
-            Vendido 
-        {% else %}
-            Disponivel 
+    <!-- BARRA DE PESQUISA -->
+    <div class="d-flex justify-content-between mb-3">
+
+        <form class="d-flex" method="GET">
+
+            <input
+                type="text"
+                class="form-control me-2"
+                name="pesquisa"
+                placeholder="Pesquisar marca ou modelo..."
+                value="{{ pesquisa }}">
+
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-search"></i>
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('cadastrar_carro') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle-fill"></i>
+            Novo Carro
+        </a>
+
+    </div>
+
+    <div class="card p-3">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+                            <a class="text-white text-decoration-none"
+                               href="{{ url_for('carros', ordenar='id', ordem='desc' if ordenar=='id' and ordem=='asc' else 'asc', pesquisa=pesquisa) }}">
+                                ID
+                            </a>
+                        </th>
+
+                        <th>
+                            <a class="text-white text-decoration-none"
+                               href="{{ url_for('carros', ordenar='marca', ordem='desc' if ordenar=='marca' and ordem=='asc' else 'asc', pesquisa=pesquisa) }}">
+                                Marca
+                            </a>
+                        </th>
+
+                        <th>
+                            <a class="text-white text-decoration-none"
+                               href="{{ url_for('carros', ordenar='modelo', ordem='desc' if ordenar=='modelo' and ordem=='asc' else 'asc', pesquisa=pesquisa) }}">
+                                Modelo
+                            </a>
+                        </th>
+
+                        <th>
+                            <a class="text-white text-decoration-none"
+                               href="{{ url_for('carros', ordenar='ano', ordem='desc' if ordenar=='ano' and ordem=='asc' else 'asc', pesquisa=pesquisa) }}">
+                                Ano
+                            </a>
+                        </th>
+
+                        <th>
+                            <a class="text-white text-decoration-none"
+                               href="{{ url_for('carros', ordenar='preco', ordem='desc' if ordenar=='preco' and ordem=='asc' else 'asc', pesquisa=pesquisa) }}">
+                                Preço
+                            </a>
+                        </th>
+
+                        <th>Status</th>
+
+                        <th width="150">Ações</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for carro in carros.items %}
+
+                    <tr>
+
+                        <td>{{ carro.id }}</td>
+
+                        <td>{{ carro.marca }}</td>
+
+                        <td>{{ carro.modelo }}</td>
+
+                        <td>{{ carro.ano }}</td>
+
+                        <td>{{ carro.preco | real }}</td>
+
+                        <td>
+
+                            {% if carro.vendido %}
+
+                                <span class="badge bg-danger">
+                                    Vendido
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-success">
+                                    Disponível
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for('editar_carro', id=carro.id) }}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-pencil-fill"></i>
+
+                            </a>
+
+                            <a href="{{ url_for('excluir_carro', id=carro.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Deseja excluir este carro?')">
+
+                                <i class="bi bi-trash-fill"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center">
+                            Nenhum carro cadastrado.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+
+    <small class="text-muted">
+
+        Mostrando
+
+        <strong>{{ carros.items|length }}</strong>
+
+        de
+
+        <strong>{{ carros.total }}</strong>
+
+        carros cadastrados
+
+    </small>
+
+</div>
+        <!-- PAGINAÇÃO -->
+         <nav class="mt-4">
+
+<ul class="pagination justify-content-center">
+
+    {% if carros.has_prev %}
+
+    <li class="page-item">
+
+        <a class="page-link"
+        href="{{ url_for('carros',
+        page=carros.prev_num,
+        pesquisa=pesquisa,
+        ordenar=ordenar,
+        ordem=ordem) }}">
+
+            <i class="bi bi-chevron-left"></i>
+
+        </a>
+
+    </li>
+
+    {% else %}
+
+    <li class="page-item disabled">
+
+        <span class="page-link">
+            <i class="bi bi-chevron-left"></i>
+        </span>
+
+    </li>
+
+    {% endif %}
+
+    {% for p in carros.iter_pages() %}
+
+        {% if p %}
+
+        <li class="page-item {% if p==carros.page %}active{% endif %}">
+
+            <a class="page-link"
+            href="{{ url_for('carros',
+            page=p,
+            pesquisa=pesquisa,
+            ordenar=ordenar,
+            ordem=ordem) }}">
+
+                {{ p }}
+
+            </a>
+
+        </li>
+
         {% endif %}
-        </td>
-
-    </tr>
 
     {% endfor %}
-    </table>
-    <br>
 
-    <a href="{{url_for('index')}}">
-        <button>Voltar ao Menu</button>
-    </a>
-    
-</body>
+    {% if carros.has_next %}
 
-</html>
+    <li class="page-item">
+
+        <a class="page-link"
+        href="{{ url_for('carros',
+        page=carros.next_num,
+        pesquisa=pesquisa,
+        ordenar=ordenar,
+        ordem=ordem) }}">
+
+            <i class="bi bi-chevron-right"></i>
+
+        </a>
+
+    </li>
+
+    {% else %}
+
+    <li class="page-item disabled">
+
+        <span class="page-link">
+            <i class="bi bi-chevron-right"></i>
+        </span>
+
+    </li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+    </div>
+
+</div>
+
+{% endblock %}
